@@ -5,3 +5,7 @@ This software depends on @payops/core (Apache-2.0, Copyright 2026 Gautam
 Manchandani, https://github.com/payops-labs/solana-payment-ops) to parse Solana
 transactions. The on-chain checks in src/solana/verify.ts follow the design of
 that package's verifyPayment function.
+
+The Paeyme name and logo (docs/check/paeyme-mark.png) are not covered by the
+Apache-2.0 licence. The fonts and bundled code in docs/check have their own
+licences, listed in FONT-LICENCES.txt and SOFTWARE-LICENCES.txt there.

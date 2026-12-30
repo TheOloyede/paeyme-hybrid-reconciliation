@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://api.devnet.solana.com https://devnet.rpcpool.com; base-uri 'none'; form-action 'none'">
+<title>Check our Solana test payments | Paeyme</title>
+<meta name="description" content="Reads three Solana Devnet test payments live and rebuilds each invoice with the open-source Paeyme Hybrid Reconciliation SDK.">
+<link rel="icon" href="paeyme-mark.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="page">
+    <p class="brand"><img src="paeyme-mark.png" alt="" height="40"> Paeyme</p>
+    <h1>Check our Solana test payments</h1>
+    <p class="lead">Your browser reads each payment from Solana Devnet now, then works out the invoice with our open-source code. You need no wallet, and no payment is made.</p>
+    <div class="result">
+      <p id="summary" role="status">The check has not started. Reload the page, or use the full evidence link below.</p>
+      <button id="again" type="button" disabled>Check again</button>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <ul class="key" aria-label="What the bars show">
+    <li><i class="bank"></i> Bank deposit, simulated</li>
+    <li><i class="usdc"></i> USDC confirmed on Devnet</li>
+    <li><i class="excess"></i> Above the amount due</li>
+    <li><i class="open"></i> Not confirmed</li>
+  </ul>
+  <div id="cases"></div>
+  <section class="limits">
+    <h2>What this does not show</h2>
+    <p>The authors made all three payments as tests, with test money that has no value. No bank was involved: the bank deposits are saved, simulated messages, and the exchange rate is made up. No customer has used this.</p>
+    <p>If a node doesn't answer, the payment is shown as not confirmed. That does not mean it failed.</p>
+    <p><a href="https://github.com/TheOloyede/paeyme-hybrid-reconciliation">Source code</a> <a href="https://github.com/TheOloyede/paeyme-hybrid-reconciliation/blob/main/docs/EVIDENCE.md">Full evidence</a></p>
+    <p class="small">Not affiliated with or endorsed by Solana, Circle or Phantom.</p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
