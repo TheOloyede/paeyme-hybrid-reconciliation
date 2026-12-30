@@ -1,0 +1,43 @@
+{
+  "name": "paeyme-hybrid-reconciliation",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Proof of concept: reconcile Nigerian bank transfers and Solana USDC payments against one invoice",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "node --test \"test/*.test.ts\"",
+    "check": "npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "@payops/core": "0.1.1"
+  },
+  "overrides": {
+    "zod": "^4.6.6"
+  },
+  "devDependencies": {
+    "@solana-program/token": "0.15.0",
+    "@solana/kit": "7.0.0",
+    "@types/node": "22.20.8",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,7 @@
+Paeyme Hybrid Reconciliation
+Copyright 2026 Korvion Innovations Limited
+
+This software depends on @payops/core (Apache-2.0, Copyright 2026 Gautam
+Manchandani, https://github.com/payops-labs/solana-payment-ops) to parse Solana
+transactions. The on-chain checks in src/solana/verify.ts follow the design of
+that package's verifyPayment function.
