@@ -1,0 +1,529 @@
+{
+  "note": "Internal test on Solana Devnet by the authors. Not customer activity. Bank side is synthetic.",
+  "ranAt": "2026-12-30T22:25:27.259Z",
+  "cases": [
+    {
+      "quote": {
+        "quoteId": "Q-SPLIT",
+        "invoiceId": "TEST-SPLIT",
+        "reference": "4Ye24m7czQZpnXSKMN3gaV7bUd7QMibtMenAJKjfWhee",
+        "usdcBaseUnits": "12903226",
+        "ngnKobo": "2000000",
+        "source": "made-up test rate of NGN 1,550 per USDC",
+        "issuedAt": 1798669463,
+        "expiresAt": 1798670423
+      },
+      "merchant": {
+        "owner": "FycJEJ5ssfn6mvzcLEACYm26ix6jwznY2SiiX6VK8Fhu",
+        "usdcTokenAccount": "FyhzACUsnYYV8R5LJfhSx57KavQgvR6FKRgH7m5zY3EQ"
+      },
+      "bank": {
+        "schemaVersion": "0.1",
+        "eventId": "ng_bank:anchor:synthetic-session-SPLIT",
+        "rail": "ng_bank",
+        "asset": "NGN",
+        "amountKobo": "3000000",
+        "virtualAccountRefs": [
+          "synthetic-va-SPLIT"
+        ],
+        "evidence": {
+          "provider": "anchor",
+          "sessionId": "synthetic-session-SPLIT",
+          "providerPaymentId": "synthetic-payin-synthetic-session-SPLIT",
+          "paidAt": null
+        }
+      },
+      "signature": "5mh18X2UVc1npgQSXSQutWAwoymVTunfDKF51w4F6gWYVL3CoHiemtnLFaRDjSKQirrckksjpW6NWnPoviPLVDnV",
+      "steps": [
+        {
+          "step": "invoice created",
+          "status": "unpaid",
+          "receivedKobo": "0",
+          "detail": ""
+        },
+        {
+          "step": "synthetic bank webhook",
+          "status": "partial",
+          "receivedKobo": "3000000",
+          "detail": "merchant_credit"
+        },
+        {
+          "step": "same webhook again",
+          "status": "partial",
+          "receivedKobo": "3000000",
+          "detail": "duplicate"
+        },
+        {
+          "step": "Solana lookup",
+          "status": "paid",
+          "receivedKobo": "5000000",
+          "detail": "merchant_credit, invoice_settled"
+        },
+        {
+          "step": "same signature again",
+          "status": "paid",
+          "receivedKobo": "5000000",
+          "detail": "duplicate"
+        }
+      ],
+      "final": {
+        "invoiceId": "TEST-SPLIT",
+        "status": "paid",
+        "confirmedStatus": "paid",
+        "amountDueKobo": "5000000",
+        "receivedKobo": "5000000",
+        "outstandingKobo": "0",
+        "excessKobo": "0",
+        "payments": [
+          {
+            "event": {
+              "schemaVersion": "0.1",
+              "eventId": "ng_bank:anchor:synthetic-session-SPLIT",
+              "rail": "ng_bank",
+              "asset": "NGN",
+              "amountKobo": "3000000",
+              "virtualAccountRefs": [
+                "synthetic-va-SPLIT"
+              ],
+              "evidence": {
+                "provider": "anchor",
+                "sessionId": "synthetic-session-SPLIT",
+                "providerPaymentId": "synthetic-payin-synthetic-session-SPLIT",
+                "paidAt": null
+              }
+            },
+            "invoiceId": "TEST-SPLIT",
+            "valueKobo": "3000000",
+            "appliedKobo": "3000000",
+            "excessKobo": "0",
+            "quoteId": null
+          },
+          {
+            "event": {
+              "schemaVersion": "0.1",
+              "eventId": "solana:devnet:5mh18X2UVc1npgQSXSQutWAwoymVTunfDKF51w4F6gWYVL3CoHiemtnLFaRDjSKQirrckksjpW6NWnPoviPLVDnV:0:outer",
+              "rail": "solana",
+              "asset": "USDC",
+              "amountBaseUnits": "12903226",
+              "reference": "4Ye24m7czQZpnXSKMN3gaV7bUd7QMibtMenAJKjfWhee",
+              "blockTime": 1798669524,
+              "evidence": {
+                "cluster": "devnet",
+                "signature": "5mh18X2UVc1npgQSXSQutWAwoymVTunfDKF51w4F6gWYVL3CoHiemtnLFaRDjSKQirrckksjpW6NWnPoviPLVDnV",
+                "slot": 538898254,
+                "instruction": "0:outer",
+                "mint": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+                "destinationTokenAccount": "FyhzACUsnYYV8R5LJfhSx57KavQgvR6FKRgH7m5zY3EQ",
+                "payer": "7memKW7XAeM8EsHNmQ3iMVsq6TKW2KEBwG6C3ZXGNunC",
+                "node": "Solana public (api.devnet.solana.com)"
+              }
+            },
+            "invoiceId": "TEST-SPLIT",
+            "valueKobo": "2000000",
+            "appliedKobo": "2000000",
+            "excessKobo": "0",
+            "quoteId": "Q-SPLIT"
+          }
+        ],
+        "pending": [],
+        "review": []
+      },
+      "transaction": {
+        "blockTime": 1798669524,
+        "meta": {
+          "computeUnitsConsumed": 180,
+          "costUnits": 1834,
+          "err": null,
+          "fee": 5000,
+          "innerInstructions": [],
+          "loadedAddresses": {
+            "readonly": [],
+            "writable": []
+          },
+          "logMessages": [
+            "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [1]",
+            "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 180 of 200000 compute units",
+            "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success"
+          ],
+          "postBalances": [
+            4999235525,
+            754475,
+            754475,
+            0,
+            517116905289,
+            20518277857
+          ],
+          "postTokenBalances": [
+            {
+              "accountIndex": 1,
+              "mint": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+              "owner": "7memKW7XAeM8EsHNmQ3iMVsq6TKW2KEBwG6C3ZXGNunC",
+              "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+              "uiTokenAmount": {
+                "amount": "7096774",
+                "decimals": 6,
+                "uiAmount": 7.096774,
+                "uiAmountString": "7.096774"
+              }
+            },
+            {
+              "accountIndex": 2,
+              "mint": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+              "owner": "FycJEJ5ssfn6mvzcLEACYm26ix6jwznY2SiiX6VK8Fhu",
+              "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+              "uiTokenAmount": {
+                "amount": "12903226",
+                "decimals": 6,
+                "uiAmount": 12.903226,
+                "uiAmountString": "12.903226"
+              }
+            }
+          ],
+          "preBalances": [
+            4999240525,
+            754475,
+            754475,
+            0,
+            517116905289,
+            20518277857
+          ],
+          "preTokenBalances": [
+            {
+              "accountIndex": 1,
+              "mint": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+              "owner": "7memKW7XAeM8EsHNmQ3iMVsq6TKW2KEBwG6C3ZXGNunC",
+              "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+              "uiTokenAmount": {
+                "amount": "20000000",
+                "decimals": 6,
+                "uiAmount": 20,
+                "uiAmountString": "20"
+              }
+            },
+            {
+              "accountIndex": 2,
+              "mint": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+              "owner": "FycJEJ5ssfn6mvzcLEACYm26ix6jwznY2SiiX6VK8Fhu",
+              "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+              "uiTokenAmount": {
+                "amount": "0",
+                "decimals": 6,
+                "uiAmount": null,
+                "uiAmountString": "0"
+              }
+            }
+          ],
+          "rewards": [],
+          "status": {
+            "Ok": null
+          }
+        },
+        "slot": 538898254,
+        "transaction": {
+          "message": {
+            "accountKeys": [
+              "7memKW7XAeM8EsHNmQ3iMVsq6TKW2KEBwG6C3ZXGNunC",
+              "9atNGpwAbXMc1UNLMJe4cnN42WWPi57Aoy9yZbZQWdQj",
+              "FyhzACUsnYYV8R5LJfhSx57KavQgvR6FKRgH7m5zY3EQ",
+              "4Ye24m7czQZpnXSKMN3gaV7bUd7QMibtMenAJKjfWhee",
+              "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+              "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+            ],
+            "addressTableLookups": [],
+            "header": {
+              "numReadonlySignedAccounts": 0,
+              "numReadonlyUnsignedAccounts": 3,
+              "numRequiredSignatures": 1
+            },
+            "instructions": [
+              {
+                "accounts": [
+                  1,
+                  4,
+                  2,
+                  0,
+                  3
+                ],
+                "data": "grRaLVFJFBnAR",
+                "programIdIndex": 5,
+                "stackHeight": 1
+              }
+            ],
+            "recentBlockhash": "4vayd8QcfLSbEH1uMPeH3c9wFPRXhS1PYMgPTL1wAmxK"
+          },
+          "signatures": [
+            "5mh18X2UVc1npgQSXSQutWAwoymVTunfDKF51w4F6gWYVL3CoHiemtnLFaRDjSKQirrckksjpW6NWnPoviPLVDnV"
+          ]
+        },
+        "transactionIndex": 0,
+        "version": 0
+      }
+    },
+    {
+      "quote": {
+        "quoteId": "Q-OVERPAID",
+        "invoiceId": "TEST-OVERPAID",
+        "reference": "B9s1jxdKL6iLAZvYAbehx858GaY3wr76GXfbPZsnT5BP",
+        "usdcBaseUnits": "1000000",
+        "ngnKobo": "155000",
+        "source": "made-up test rate of NGN 1,550 per USDC",
+        "issuedAt": 1798669465,
+        "expiresAt": 1798670425
+      },
+      "merchant": {
+        "owner": "FycJEJ5ssfn6mvzcLEACYm26ix6jwznY2SiiX6VK8Fhu",
+        "usdcTokenAccount": "FyhzACUsnYYV8R5LJfhSx57KavQgvR6FKRgH7m5zY3EQ"
+      },
+      "bank": {
+        "schemaVersion": "0.1",
+        "eventId": "ng_bank:anchor:synthetic-session-OVERPAID",
+        "rail": "ng_bank",
+        "asset": "NGN",
+        "amountKobo": "5000000",
+        "virtualAccountRefs": [
+          "synthetic-va-OVERPAID"
+        ],
+        "evidence": {
+          "provider": "anchor",
+          "sessionId": "synthetic-session-OVERPAID",
+          "providerPaymentId": "synthetic-payin-synthetic-session-OVERPAID",
+          "paidAt": null
+        }
+      },
+      "signature": "2ncH3tuLuwDtHSfZ47uNfcEYBvbiNZQYcZ4YibXesvvjhcTupAxo3SKYJXti1RYSt7sgYTHNiko9UjoVeN2CWnU2",
+      "steps": [
+        {
+          "step": "invoice created",
+          "status": "unpaid",
+          "receivedKobo": "0",
+          "detail": ""
+        },
+        {
+          "step": "synthetic bank webhook",
+          "status": "paid",
+          "receivedKobo": "5000000",
+          "detail": "merchant_credit, invoice_settled"
+        },
+        {
+          "step": "same webhook again",
+          "status": "paid",
+          "receivedKobo": "5000000",
+          "detail": "duplicate"
+        },
+        {
+          "step": "Solana lookup",
+          "status": "overpaid",
+          "receivedKobo": "5155000",
+          "detail": "review_required"
+        },
+        {
+          "step": "same signature again",
+          "status": "overpaid",
+          "receivedKobo": "5155000",
+          "detail": "duplicate"
+        }
+      ],
+      "final": {
+        "invoiceId": "TEST-OVERPAID",
+        "status": "overpaid",
+        "confirmedStatus": "overpaid",
+        "amountDueKobo": "5000000",
+        "receivedKobo": "5155000",
+        "outstandingKobo": "0",
+        "excessKobo": "155000",
+        "payments": [
+          {
+            "event": {
+              "schemaVersion": "0.1",
+              "eventId": "ng_bank:anchor:synthetic-session-OVERPAID",
+              "rail": "ng_bank",
+              "asset": "NGN",
+              "amountKobo": "5000000",
+              "virtualAccountRefs": [
+                "synthetic-va-OVERPAID"
+              ],
+              "evidence": {
+                "provider": "anchor",
+                "sessionId": "synthetic-session-OVERPAID",
+                "providerPaymentId": "synthetic-payin-synthetic-session-OVERPAID",
+                "paidAt": null
+              }
+            },
+            "invoiceId": "TEST-OVERPAID",
+            "valueKobo": "5000000",
+            "appliedKobo": "5000000",
+            "excessKobo": "0",
+            "quoteId": null
+          },
+          {
+            "event": {
+              "schemaVersion": "0.1",
+              "eventId": "solana:devnet:2ncH3tuLuwDtHSfZ47uNfcEYBvbiNZQYcZ4YibXesvvjhcTupAxo3SKYJXti1RYSt7sgYTHNiko9UjoVeN2CWnU2:0:outer",
+              "rail": "solana",
+              "asset": "USDC",
+              "amountBaseUnits": "1000000",
+              "reference": "B9s1jxdKL6iLAZvYAbehx858GaY3wr76GXfbPZsnT5BP",
+              "blockTime": 1798669526,
+              "evidence": {
+                "cluster": "devnet",
+                "signature": "2ncH3tuLuwDtHSfZ47uNfcEYBvbiNZQYcZ4YibXesvvjhcTupAxo3SKYJXti1RYSt7sgYTHNiko9UjoVeN2CWnU2",
+                "slot": 538898261,
+                "instruction": "0:outer",
+                "mint": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+                "destinationTokenAccount": "FyhzACUsnYYV8R5LJfhSx57KavQgvR6FKRgH7m5zY3EQ",
+                "payer": "7memKW7XAeM8EsHNmQ3iMVsq6TKW2KEBwG6C3ZXGNunC",
+                "node": "Triton public (devnet.rpcpool.com)"
+              }
+            },
+            "invoiceId": "TEST-OVERPAID",
+            "valueKobo": "155000",
+            "appliedKobo": "0",
+            "excessKobo": "155000",
+            "quoteId": "Q-OVERPAID"
+          }
+        ],
+        "pending": [],
+        "review": [
+          {
+            "reviewId": "review:excess_payment:solana:devnet:2ncH3tuLuwDtHSfZ47uNfcEYBvbiNZQYcZ4YibXesvvjhcTupAxo3SKYJXti1RYSt7sgYTHNiko9UjoVeN2CWnU2:0:outer",
+            "reason": "excess_payment",
+            "eventId": "solana:devnet:2ncH3tuLuwDtHSfZ47uNfcEYBvbiNZQYcZ4YibXesvvjhcTupAxo3SKYJXti1RYSt7sgYTHNiko9UjoVeN2CWnU2:0:outer",
+            "rail": "solana",
+            "invoiceId": "TEST-OVERPAID",
+            "excessKobo": "155000"
+          }
+        ]
+      },
+      "transaction": {
+        "blockTime": 1798669526,
+        "meta": {
+          "computeUnitsConsumed": 180,
+          "costUnits": 1834,
+          "err": null,
+          "fee": 5000,
+          "innerInstructions": [],
+          "loadedAddresses": {
+            "readonly": [],
+            "writable": []
+          },
+          "logMessages": [
+            "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [1]",
+            "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 180 of 200000 compute units",
+            "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success"
+          ],
+          "postBalances": [
+            4999230525,
+            754475,
+            754475,
+            517116905289,
+            0,
+            20518277857
+          ],
+          "postTokenBalances": [
+            {
+              "accountIndex": 1,
+              "mint": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+              "owner": "7memKW7XAeM8EsHNmQ3iMVsq6TKW2KEBwG6C3ZXGNunC",
+              "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+              "uiTokenAmount": {
+                "amount": "6096774",
+                "decimals": 6,
+                "uiAmount": 6.096774,
+                "uiAmountString": "6.096774"
+              }
+            },
+            {
+              "accountIndex": 2,
+              "mint": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+              "owner": "FycJEJ5ssfn6mvzcLEACYm26ix6jwznY2SiiX6VK8Fhu",
+              "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+              "uiTokenAmount": {
+                "amount": "13903226",
+                "decimals": 6,
+                "uiAmount": 13.903226,
+                "uiAmountString": "13.903226"
+              }
+            }
+          ],
+          "preBalances": [
+            4999235525,
+            754475,
+            754475,
+            517116905289,
+            0,
+            20518277857
+          ],
+          "preTokenBalances": [
+            {
+              "accountIndex": 1,
+              "mint": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+              "owner": "7memKW7XAeM8EsHNmQ3iMVsq6TKW2KEBwG6C3ZXGNunC",
+              "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+              "uiTokenAmount": {
+                "amount": "7096774",
+                "decimals": 6,
+                "uiAmount": 7.096774,
+                "uiAmountString": "7.096774"
+              }
+            },
+            {
+              "accountIndex": 2,
+              "mint": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+              "owner": "FycJEJ5ssfn6mvzcLEACYm26ix6jwznY2SiiX6VK8Fhu",
+              "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+              "uiTokenAmount": {
+                "amount": "12903226",
+                "decimals": 6,
+                "uiAmount": 12.903226,
+                "uiAmountString": "12.903226"
+              }
+            }
+          ],
+          "rewards": [],
+          "status": {
+            "Ok": null
+          }
+        },
+        "slot": 538898261,
+        "transaction": {
+          "message": {
+            "accountKeys": [
+              "7memKW7XAeM8EsHNmQ3iMVsq6TKW2KEBwG6C3ZXGNunC",
+              "9atNGpwAbXMc1UNLMJe4cnN42WWPi57Aoy9yZbZQWdQj",
+              "FyhzACUsnYYV8R5LJfhSx57KavQgvR6FKRgH7m5zY3EQ",
+              "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+              "B9s1jxdKL6iLAZvYAbehx858GaY3wr76GXfbPZsnT5BP",
+              "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+            ],
+            "addressTableLookups": [],
+            "header": {
+              "numReadonlySignedAccounts": 0,
+              "numReadonlyUnsignedAccounts": 3,
+              "numRequiredSignatures": 1
+            },
+            "instructions": [
+              {
+                "accounts": [
+                  1,
+                  3,
+                  2,
+                  0,
+                  4
+                ],
+                "data": "gvPShZQhKrzGM",
+                "programIdIndex": 5,
+                "stackHeight": 1
+              }
+            ],
+            "recentBlockhash": "mydXebqh6KwUDiW85WGRCZyLqYh4NWzBVrPyQxgMcWV"
+          },
+          "signatures": [
+            "2ncH3tuLuwDtHSfZ47uNfcEYBvbiNZQYcZ4YibXesvvjhcTupAxo3SKYJXti1RYSt7sgYTHNiko9UjoVeN2CWnU2"
+          ]
+        },
+        "transactionIndex": 2,
+        "version": 0
+      }
+    }
+  ]
+}

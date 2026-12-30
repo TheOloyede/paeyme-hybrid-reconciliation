@@ -24,8 +24,8 @@ It never holds funds, converts currency or sends payouts. It has no private keys
 |---|---|---|
 | One payment event format for both rails | Yes | Yes |
 | Bank webhooks, in the format of [Anchor's public docs](https://docs.getanchor.co/docs/receiving-payment-to-reserved-account) | Yes | Synthetic webhooks only, not a live bank |
-| Solana Devnet USDC lookup across several nodes | Yes | Simulated nodes. Devnet test payments not made yet ([evidence](docs/EVIDENCE.md)) |
-| Unpaid, partial, paid, overpaid and pending states | Yes | Yes |
+| Solana Devnet USDC lookup across several nodes | Yes | Yes: simulated nodes, plus two Devnet test payments of our own ([evidence](docs/EVIDENCE.md)) |
+| Unpaid, partial, paid, overpaid and pending states | Yes | Yes. Pending was tested with simulated nodes only |
 | Late webhooks and late blockchain discovery | Yes | Yes |
 | Duplicate webhooks and replayed signatures | Yes | Yes |
 | Partial payments across both rails | Yes | Yes |
@@ -43,6 +43,8 @@ You need Node 22.19 or later. The tests need no network, wallet or account.
 npm ci
 npm run check
 ```
+
+To read our Devnet test payments again from public nodes, run `npm run devnet:verify`.
 
 ## Use
 

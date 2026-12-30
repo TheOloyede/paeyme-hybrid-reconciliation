@@ -26,11 +26,16 @@ The library cannot stop a customer from paying twice across the two networks. It
 
 ## Test results
 
-46 automated tests pass (`npm run check`). They cover the six required cases: a NGN 50,000 invoice paid NGN 30,000 by bank and NGN 20,000 in USDC, a duplicate webhook, a replayed signature, a delayed webhook, an inconclusive lookup that later confirms, and overpayment across both rails. We also broke 21 safety checks one at a time, and the tests caught every one.
+48 automated tests pass (`npm run check`). They cover the six required cases: a NGN 50,000 invoice paid NGN 30,000 by bank and NGN 20,000 in USDC, a duplicate webhook, a replayed signature, a delayed webhook, an inconclusive lookup that later confirms, and overpayment across both rails. We also broke 21 safety checks one at a time, and the tests caught every one.
 
 ## Devnet results
 
-See [EVIDENCE.md](EVIDENCE.md).
+Two internal test payments, sent by script, with synthetic bank webhooks:
+
+- **Split payment:** NGN 30,000 by bank and 12.903226 test USDC settled a NGN 50,000 invoice once ([transaction](https://explorer.solana.com/tx/5mh18X2UVc1npgQSXSQutWAwoymVTunfDKF51w4F6gWYVL3CoHiemtnLFaRDjSKQirrckksjpW6NWnPoviPLVDnV?cluster=devnet)).
+- **Overpayment:** 1 test USDC sent to an invoice already paid by bank was flagged as excess, with no second settlement ([transaction](https://explorer.solana.com/tx/2ncH3tuLuwDtHSfZ47uNfcEYBvbiNZQYcZ4YibXesvvjhcTupAxo3SKYJXti1RYSt7sgYTHNiko9UjoVeN2CWnU2?cluster=devnet)).
+
+Two independent public nodes confirmed both. The pending state did not occur on Devnet, so it is tested with simulated nodes only. Details and ways to check are in [EVIDENCE.md](EVIDENCE.md).
 
 ## Not tested or not built
 

@@ -26,7 +26,8 @@
     "typecheck": "tsc -p tsconfig.json",
     "build": "tsc -p tsconfig.build.json",
     "test": "node --test \"test/*.test.ts\"",
-    "check": "npm run typecheck && npm test"
+    "check": "npm run typecheck && npm test",
+    "devnet:verify": "node scripts/devnet-verify.ts"
   },
   "dependencies": {
     "@payops/core": "0.1.1"
