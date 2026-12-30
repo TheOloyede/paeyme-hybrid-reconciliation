@@ -44,7 +44,7 @@ npm ci
 npm run check
 ```
 
-To read our Devnet test payments again from public nodes, run `npm run devnet:verify`.
+To check our Devnet test payments, [open the check page](https://theoloyede.github.io/paeyme-hybrid-reconciliation/check/) in a browser, or run `npm run devnet:verify`. The page's source is in [site](site/check.ts); `npm run build:check` rebuilds it.
 
 ## Use
 

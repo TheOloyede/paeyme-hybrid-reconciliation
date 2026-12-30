@@ -53,6 +53,7 @@ All the accounts belong to the authors.
 
 ## Check it yourself
 
+- **In your browser:** [open the check page](https://theoloyede.github.io/paeyme-hybrid-reconciliation/check/). It runs this library in the browser and reads all three payments live from two Devnet nodes.
 - **On the explorer:** open the links. Each shows one USDC transfer to the merchant's account, with the quote's reference as an extra account.
 - **From Devnet:** `npm run devnet:verify` reads all three payments again from public nodes. It needs no key and sends nothing. On 30 December 2026, the Solana and Triton nodes each confirmed all three. The third node, OnFinality, limits how fast it can be asked and gave no usable answer in that run.
 - **Offline:** `npm test` checks the saved transactions in [devnet-run.json](../evidence/devnet-run.json) and [wallet-run.json](../evidence/wallet-run.json) again and rebuilds the results.
