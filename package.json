@@ -27,7 +27,8 @@
     "build": "tsc -p tsconfig.build.json",
     "test": "node --test \"test/*.test.ts\"",
     "check": "npm run typecheck && npm test",
-    "devnet:verify": "node scripts/devnet-verify.ts"
+    "devnet:verify": "node scripts/devnet-verify.ts",
+    "devnet:wallet": "node scripts/wallet-pay.ts"
   },
   "dependencies": {
     "@payops/core": "0.1.1"
@@ -36,9 +37,11 @@
     "zod": "^4.6.6"
   },
   "devDependencies": {
+    "@solana-program/system": "0.13.0",
     "@solana-program/token": "0.15.0",
     "@solana/kit": "7.0.0",
     "@types/node": "22.20.8",
+    "qrcode-generator": "2.0.4",
     "typescript": "5.9.3"
   }
 }

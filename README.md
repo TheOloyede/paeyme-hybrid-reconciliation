@@ -24,7 +24,7 @@ It never holds funds, converts currency or sends payouts. It has no private keys
 |---|---|---|
 | One payment event format for both rails | Yes | Yes |
 | Bank webhooks, in the format of [Anchor's public docs](https://docs.getanchor.co/docs/receiving-payment-to-reserved-account) | Yes | Synthetic webhooks only, not a live bank |
-| Solana Devnet USDC lookup across several nodes | Yes | Yes: simulated nodes, plus two Devnet test payments of our own ([evidence](docs/EVIDENCE.md)) |
+| Solana Devnet USDC lookup across several nodes | Yes | Yes: simulated nodes, plus three Devnet test payments of our own, one from the Phantom browser extension ([evidence](docs/EVIDENCE.md)) |
 | Unpaid, partial, paid, overpaid and pending states | Yes | Yes. Pending was tested with simulated nodes only |
 | Late webhooks and late blockchain discovery | Yes | Yes |
 | Duplicate webhooks and replayed signatures | Yes | Yes |
@@ -33,7 +33,7 @@ It never holds funds, converts currency or sends payouts. It has no private keys
 | Safe use by several servers at once | Planned | No |
 | Receipts, exception reports, dashboard demo | Planned | No |
 
-Planned work is in [docs/PHASE-2.md](docs/PHASE-2.md). Also untested: load, real wallet apps, and any use by real customers.
+Planned work is in [docs/PHASE-2.md](docs/PHASE-2.md). Also untested: load, wallets other than the Phantom extension, and any use by real customers. Paying by phone scan did not work when we tried it.
 
 ## Run the tests
 

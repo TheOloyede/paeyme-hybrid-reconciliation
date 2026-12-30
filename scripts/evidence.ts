@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import type { BankDepositEvent, FxQuote, MerchantAccount } from "../src/index.ts";
 
 export interface EvidenceCase {
@@ -11,12 +11,15 @@ export interface EvidenceCase {
   transaction: unknown;
 }
 
-/** Reads evidence/devnet-run.json, where bigints are saved as text. */
+/** Reads the saved runs, where bigints are saved as text. wallet-run.json exists once a wallet app has paid. */
 export function savedCases(): EvidenceCase[] {
-  const file = new URL("../evidence/devnet-run.json", import.meta.url);
-  return JSON.parse(readFileSync(file, "utf8")).cases.map((item: any) => ({
-    ...item,
-    quote: { ...item.quote, usdcBaseUnits: BigInt(item.quote.usdcBaseUnits), ngnKobo: BigInt(item.quote.ngnKobo) },
-    bank: { ...item.bank, amountKobo: BigInt(item.bank.amountKobo) },
-  }));
+  return ["devnet-run.json", "wallet-run.json"]
+    .map((name) => new URL(`../evidence/${name}`, import.meta.url))
+    .filter((file) => existsSync(file))
+    .flatMap((file) => JSON.parse(readFileSync(file, "utf8")).cases)
+    .map((item: any) => ({
+      ...item,
+      quote: { ...item.quote, usdcBaseUnits: BigInt(item.quote.usdcBaseUnits), ngnKobo: BigInt(item.quote.ngnKobo) },
+      bank: { ...item.bank, amountKobo: BigInt(item.bank.amountKobo) },
+    }));
 }

@@ -5,72 +5,13 @@
  * and the exchange rate is made up. Each run spends about 14 test USDC.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
+import { generateKeyPairSigner } from "@solana/kit";
+import { getCreateAssociatedTokenIdempotentInstructionAsync } from "@solana-program/token";
+import { HybridReconciler, type FxQuote } from "../src/index.ts";
 import {
-  AccountRole, address, appendTransactionMessageInstructions, createSolanaRpc, createTransactionMessage,
-  generateKeyPairSigner, getBase64EncodedWireTransaction, getSignatureFromTransaction, pipe,
-  setTransactionMessageFeePayerSigner, setTransactionMessageLifetimeUsingBlockhash, signTransactionMessageWithSigners,
-  type Instruction,
-} from "@solana/kit";
-import {
-  findAssociatedTokenPda, getCreateAssociatedTokenIdempotentInstructionAsync, getTransferCheckedInstruction,
-  TOKEN_PROGRAM_ADDRESS,
-} from "@solana-program/token";
-import {
-  DEVNET_USDC_MINT, HybridReconciler, SolanaUsdcLookup, readAnchorWebhook, signAnchorBody, type FxQuote,
-} from "../src/index.ts";
-import { testAccounts } from "./devnet-keys.ts";
+  customer, lookup, merchant, mint, pause, send, syntheticDeposit, to, usdcTransfer, waitUntilFinal,
+} from "./devnet.ts";
 import { devnetNodes } from "./nodes.ts";
-
-const mint = address(DEVNET_USDC_MINT);
-const rpc = createSolanaRpc("https://api.devnet.solana.com");
-const { customer, merchant } = await testAccounts();
-const [from] = await findAssociatedTokenPda({ owner: customer.address, mint, tokenProgram: TOKEN_PROGRAM_ADDRESS });
-const [to] = await findAssociatedTokenPda({ owner: merchant.address, mint, tokenProgram: TOKEN_PROGRAM_ADDRESS });
-const lookup = new SolanaUsdcLookup({
-  cluster: "devnet",
-  nodes: devnetNodes,
-  merchant: { owner: merchant.address, usdcTokenAccount: to },
-});
-const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-
-async function send(instructions: Instruction[]): Promise<string> {
-  const { value: blockhash } = await rpc.getLatestBlockhash().send();
-  const message = pipe(
-    createTransactionMessage({ version: 0 }),
-    (m) => setTransactionMessageFeePayerSigner(customer, m),
-    (m) => setTransactionMessageLifetimeUsingBlockhash(blockhash, m),
-    (m) => appendTransactionMessageInstructions(instructions, m),
-  );
-  const signed = await signTransactionMessageWithSigners(message);
-  await rpc.sendTransaction(getBase64EncodedWireTransaction(signed), { encoding: "base64" }).send();
-  return getSignatureFromTransaction(signed);
-}
-
-async function waitUntilFinal(signature: string): Promise<void> {
-  for (let tries = 0; tries < 40; tries += 1) {
-    const { value } = await rpc.getSignatureStatuses([signature as never]).send();
-    if (value[0]?.err) throw new Error(`Failed on chain: ${signature}`);
-    if (value[0]?.confirmationStatus === "finalized") return;
-    await pause(2000);
-  }
-  throw new Error(`Not final after 80 seconds: ${signature}`);
-}
-
-function syntheticDeposit(account: string, kobo: number, sessionId: string) {
-  const secret = "synthetic-webhook-secret";
-  const rawBody = JSON.stringify({
-    data: { id: `synthetic-${sessionId}`, type: "payin.received" },
-    included: [{
-      id: `synthetic-payin-${sessionId}`,
-      type: "PayIn",
-      attributes: { amount: kobo, currency: "NGN", sessionId, status: "COMPLETED" },
-      relationships: { reservedAccount: { data: { id: account, type: "ReservedAccount" } } },
-    }],
-  });
-  const result = readAnchorWebhook({ rawBody, signature: signAnchorBody(rawBody, secret), secret });
-  if (result.kind !== "payment") throw new Error(result.kind);
-  return result.event;
-}
 
 interface Case { name: string; dueKobo: bigint; bankKobo: number; usdcBaseUnits: bigint; quoteKobo: bigint }
 
@@ -97,12 +38,7 @@ async function run({ name, dueKobo, bankKobo, usdcBaseUnits, quoteKobo }: Case) 
   note("synthetic bank webhook", book.ingest(deposit).effects.map((e) => e.type).join(", "));
   note("same webhook again", book.ingest(deposit).outcome);
 
-  const transfer = getTransferCheckedInstruction({
-    source: from, mint, destination: to, authority: customer, amount: usdcBaseUnits, decimals: 6,
-  });
-  const signature = await send([
-    { ...transfer, accounts: [...transfer.accounts, { address: reference, role: AccountRole.READONLY }] } as Instruction,
-  ]);
+  const signature = await send([usdcTransfer(to, usdcBaseUnits, reference)]);
 
   let last = "";
   for (let tries = 0; tries < 45 && book.view(invoiceId).payments.length < 2; tries += 1) {
